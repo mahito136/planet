@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог планет Солнечной системы</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/catalog.js" defer></script>
+</head>
+<body>
+
+  <header class="hero">
+    <picture>
+      <source srcset="images/hero.webp" type="image/webp">
+      <img src="images/hero.webp" alt="Звёздное небо — главный экран каталога"
+           width="1920" height="1080" fetchpriority="high" class="hero__img">
+    </picture>
+    <div class="hero__overlay">
+      <h1>Каталог планет</h1>
+      <p>12 записей из базы данных. Прокрутите вниз, чтобы увидеть карточки.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="catalog">
+      <h2>Записи каталога</h2>
+      <!-- Статус будет обновляться JS-ом -->
+      <div id="status" class="status">Загружаем данные из базы…</div>
+      <div id="catalog-grid" class="grid"></div>
+    </section>
+
+    <section class="video-section">
+      <h2>Видеообзор</h2>
+      <video controls preload="none" poster="video/poster.webp" width="640" height="360"
+             style="max-width:100%">
+        <source src="video/solar-overview.mp4" type="video/mp4">
+        Ваш браузер не поддерживает встроенное видео.
+      </video>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__card" role="dialog" aria-modal="true">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
+      <img id="modal-img" src="" alt="" width="480" height="480">
+      <h3 id="modal-title">—</h3>
+      <p id="modal-desc">—</p>
+      <form id="rename-form" class="rename">
+        <label for="rename-input">Новое название записи:</label>
+        <div class="rename__row">
+          <input id="rename-input" type="text" required maxlength="80" placeholder="Новое название">
+          <button type="submit" class="btn">Сохранить</button>
+        </div>
+        <span id="rename-status"></span>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">Лабораторная работа №5 — оптимизация изображений, видео и веб-шрифтов</footer>
+
+</body>
+</html>
